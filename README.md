@@ -1,93 +1,55 @@
-# Interactive mobile portfolio (Flutter)
+# Flutter Interactive Portfolio
 
-Bottom Line Up Front: This project provides a cross-platform mobile application
-developed in Flutter, serving as an interactive professional showcase. It
-highlights software engineering capabilities, specifically focusing on mobile
-architecture, API integration, and fluid UX design.
+A mobile portfolio app built with Flutter. It pulls my public repositories from the GitHub REST API and shows them as a project list, next to home, info and contact screens. The user it queries is hard-coded in `lib/services/ProjectService.dart` (`yss-ef`); change it there to show another account.
 
-## Technical architecture
+## Screens
 
-The application is structured to ensure optimal maintainability and a clear
-separation of concerns (SoC) between the UI layer and business logic.
+| Home | Projects | Info | Contact |
+| --- | --- | --- | --- |
+| <img src="assets/images/screen_home.jpeg" width="200" alt="Home screen"> | <img src="assets/images/screen_projet.jpeg" width="200" alt="Projects screen"> | <img src="assets/images/screen_info.jpeg" width="200" alt="Info screen"> | <img src="assets/images/screen_contact.jpeg" width="200" alt="Contact screen"> |
+
+The profile picture used by the app is `assets/images/pp.png`.
+
+## What is in it
+
+- Repository list fetched over HTTP with `http` and mapped to a `Project` model; loading state handled with `FutureBuilder`.
+- Curved bottom navigation bar (`curved_navigation_bar`) and a drawer (`MyDrawer`).
+- Staggered list animations (`flutter_staggered_animations`) and transitions (`flutter_animate`, `animations`).
+- External links opened with `url_launcher`.
+- Poppins and Roboto fonts bundled in `assets/fonts/`.
+
+## Code layout
 
 ```text
 lib/
-├── models/       # Data serialization (JSON mapping for GitHub entities)
-├── services/     # Business logic and external HTTP orchestration
-├── screens/      # Primary application views (Routing targets)
-├── components/   # Reusable UI widgets and atomic design elements
-└── main.dart     # Application entry point and theme configuration
+  main.dart              Entry point and theme
+  models/Project.dart    Repository data model
+  services/              ProjectService: GitHub API call
+  screens/               Principal (shell), Home, Project, Info, Contact pages
+  components/            MyDrawer
 ```
 
----
+## Build and run
 
-## Core features
+You need the Flutter SDK (Dart `^3.10.1` per `pubspec.yaml`) and an Android emulator or device. Network access is required at runtime for the GitHub call.
 
-### 1. API integration and synchronization
-*   **GitHub REST API**: Asynchronous fetching and real-time parsing of remote
-    repositories.
-*   **Data mapping**: Dynamic extraction of programming languages, descriptions,
-    and repository statistics into structured Dart models.
+```bash
+git clone git@github.com:ind4x/flutter-interactive-portfolio.git
+cd flutter-interactive-portfolio
+flutter pub get
+flutter run -d android
+```
 
-### 2. User experience and motion design
-*   **Navigation**: Implementation of a stylized, state-managed curved bottom
-    navigation bar.
-*   **Progressive rendering**: Utilization of staggered animations for list
-    loading to prevent UI blocking.
-*   **State management**: Efficient widget rebuilding utilizing FutureBuilders
-    for HTTP request states.
+The repository also contains the standard Flutter `ios/` and `android/` platform folders. Only the Android run command above is documented here.
 
-### 3. Adaptive design system
-*   **Typography**: Clean integration of *Poppins* and *Roboto* typefaces.
-*   **Component styling**: Customized drop shadows, bespoke containers, and
-    platform-agnostic material design elements.
+## License
 
----
-
-## Stack and dependencies
-
-*   **Environment**: Flutter SDK (^3.10) / Dart
-*   **Network**: `http` (GitHub API consumption)
-*   **Navigation**: `curved_navigation_bar`
-*   **Animation**: `flutter_animate` / `flutter_staggered_animations`
-*   **Routing**: `url_launcher` (External deep linking)
-
----
-
-## Interface showcase
-
-| Home View | Repository View | Identity View | Communication View |
-| --- | --- | --- | --- |
-| <img src="assets/images/screen_home.jpeg" width="200" alt="Home Screen"> | <img src="assets/images/screen_projet.jpeg" width="200" alt="Projects Screen"> | <img src="assets/images/screen_info.jpeg" width="200" alt="About Screen"> | <img src="assets/images/screen_contact.jpeg" width="200" alt="Contact Screen"> |
-
----
-
-## Deployment and setup
-
-To compile and deploy the application locally on an Android emulator or physical
-device:
-
-### Prerequisites
-*   Flutter SDK configured
-*   Android Studio / command-line tools
-
-### Execution
-1.  **Clone the repository**:
-    ```bash
-    git clone git@github.com:ind4x/flutter-interactive-portfolio.git
-    cd flutter-interactive-portfolio
-    ```
-2.  **Fetch dependencies**:
-    ```bash
-    flutter pub get
-    ```
-3.  **Compile and launch**:
-    ```bash
-    flutter run -d android
-    ```
-
----
+MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-- **Author:** Youssef Fellah ([ind4x_](https://github.com/ind4x))
+Youssef Fellah (ind4x_) - https://github.com/ind4x
+
+## Collaborators
+
+This is a solo repository with no other collaborators. Issues and pull requests are welcome.
